@@ -1,63 +1,63 @@
-# Драйверы и лицензии
+# Drivers and licences
 
-Проверено 11.12.2026.
+Checked on 11.12.2026.
 
-## Драйверы (Windows)
+## Drivers (Windows)
 
-GlassWire 3.8 на этой машине использует собственный драйвер ядра `gwdrv.sys` (служба `GWCtlSrv` плюс UI на Qt).
-Для большей части функций свой драйвер не нужен. Блокировка в проект не входит.
+GlassWire 3.8 uses its own kernel driver `gwdrv.sys` (the `GWCtlSrv` service plus a Qt interface).
+Most features do not need a driver of our own. Blocking is not part of this project.
 
-| Функция | Как делать | Свой драйвер | Права администратора |
+| Feature | How | Own driver | Administrator rights |
 | --- | --- | --- | --- |
-| График и учёт трафика по приложениям | ETW, провайдер ядра TCP/IP | нет | да |
-| Список соединений | IP Helper API (`GetExtendedTcpTable`) | нет | нет |
-| Блокировка приложения | WFP из пользовательского режима, фильтры по app id | нет | да |
-| Оповещения о новых приложениях | поверх мониторинга | нет | нет |
-| Сканер устройств в сети | ARP, `SendARP`, ping | нет | нет |
-| «Спрашивать перед подключением» (соединение ждёт ответа) | WFP callout | **да** | да |
+| Graph and traffic accounting per application | ETW, kernel TCP/IP provider | no | yes |
+| List of connections | IP Helper API (`GetExtendedTcpTable`) | no | no |
+| Blocking an application | WFP from user mode, filters by app id | no | yes |
+| Alerts about new applications | on top of monitoring | no | no |
+| Scanning devices on the network | ARP, `SendARP`, ping | no | no |
+| "Ask before connecting" (the connection waits for an answer) | WFP callout | **yes** | yes |
 
-Без драйвера режим «спрашивать» можно приблизить: блокировать по умолчанию, показывать уведомление,
-после разрешения приложение повторяет попытку само. Первое соединение при этом теряется.
+Without a driver the "ask" mode can be approximated: block by default, show a notification, and after permission the
+application retries by itself. The first connection is lost.
 
-Если драйвер всё же понадобится: нужны EV-сертификат подписи кода и аккаунт Microsoft Partner Center
-(attestation signing или WHQL). Требования меняются, перед этим шагом сверить с документацией Microsoft.
+If a driver is ever needed, it takes an EV code signing certificate and a Microsoft Partner Center account
+(attestation signing or WHQL). The requirements change, so check Microsoft's documentation before that step.
 
-## Лицензии
+## Licences
 
-| Компонент | Лицензия | Платить |
+| Component | Licence | Paid |
 | --- | --- | --- |
-| .NET | MIT | нет |
-| Avalonia 12.2.1 | MIT (проверено в пакете) | нет |
-| TraceEvent 4.0.2 | MIT (проверено в пакете) | нет |
-| CommunityToolkit.Mvvm 8.4.2 | MIT (проверено в пакете) | нет |
-| ETW, WFP, IP Helper | часть Windows | нет |
-| Microsoft.Data.Sqlite, System.Drawing.Common, PerformanceCounter | MIT | нет |
-| DB-IP Lite (страны по IP) | CC BY 4.0, **ссылка на db-ip.com обязательна** (стоит внизу окна) | нет |
-| Natural Earth (карта) | общественное достояние | нет |
-| Флаги с flagcdn.com (Flagpedia) | по условиям сайта свободны для использования | нет |
+| .NET | MIT | no |
+| Avalonia 12.2.1 | MIT (checked in the package) | no |
+| TraceEvent 4.0.2 | MIT (checked in the package) | no |
+| CommunityToolkit.Mvvm 8.4.2 | MIT (checked in the package) | no |
+| ETW, WFP, IP Helper | part of Windows | no |
+| Microsoft.Data.Sqlite, System.Drawing.Common, PerformanceCounter | MIT | no |
+| DB-IP Lite (countries by IP) | CC BY 4.0, **a link to db-ip.com is required** (shown at the bottom of the window) | no |
+| Natural Earth (map) | public domain | no |
+| Flags from flagcdn.com (Flagpedia) | free to use under the site's terms | no |
 
-Базу DB-IP стоит обновлять раз в месяц: `data/dbip-country-lite.csv.gz`.
+The DB-IP database is worth updating monthly: `data/dbip-country-lite.csv.gz`.
 
-Чего избегать:
+To avoid:
 
-- **Npcap**: бесплатная версия не разрешает распространение вместе с продуктом, OEM-лицензия от 39 980 USD
-  ([npcap.com/oem/redist](https://npcap.com/oem/redist)). Для этого проекта не нужен.
-- **WinDivert**: LGPLv3 или GPLv2 (по памяти, отдельно не проверялось). Не нужен.
+- **Npcap**: the free edition does not allow redistribution with a product, an OEM licence starts at USD 39,980
+  ([npcap.com/oem/redist](https://npcap.com/oem/redist)). This project does not need it.
+- **WinDivert**: LGPLv3 or GPLv2 (from memory, not checked separately). Not needed.
 
-Подпись самого приложения не обязательна для запуска, но без неё SmartScreen будет предупреждать пользователей.
+Signing the application is not required to run it, but without it SmartScreen warns users.
 
-## GlassWire как образец
+## GlassWire as a model
 
-Повторять функции и общую схему экранов можно. Название, логотип, иконки, графику и тексты GlassWire копировать нельзя.
-Это не юридическая консультация.
+Repeating the features and the general arrangement of screens is fine. The GlassWire name, logo, icons, artwork and
+texts must not be copied. This is not legal advice.
 
 ## Linux
 
-Драйверы не нужны. Мониторинг: eBPF (ядро с BTF), блокировка: nftables по cgroup, служба под systemd.
-Интерфейс и ядро общие. eBPF-программе, использующей GPL-only helpers, придётся объявить GPL-совместимую лицензию
-(это касается только части, загружаемой в ядро).
+No drivers needed. Monitoring: eBPF (kernel with BTF); blocking: nftables by cgroup; the service under systemd.
+The interface and the core are shared. An eBPF program using GPL-only helpers has to declare a GPL-compatible licence
+(this concerns only the part loaded into the kernel).
 
-## Источники
+## Sources
 
 - https://learn.microsoft.com/en-us/windows/win32/fwp/permitting-and-blocking-applications-and-users
 - https://learn.microsoft.com/en-us/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilteradd0

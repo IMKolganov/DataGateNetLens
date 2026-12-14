@@ -1,116 +1,115 @@
 # DataGate NetLens
 
-Монитор сети по образцу GlassWire, без блокировки. Сейчас Windows, позже Linux.
+A network monitor in the spirit of GlassWire, without blocking. Windows for now, Linux later.
 
-## Экраны
+## Screens
 
-| Экран | Что показывает |
+| Screen | What it shows |
 | --- | --- |
-| Трафик | график, сводка (приложения, хосты, типы, страны), карта; период от 5 минут до месяца |
-| Приложения | активные приложения, версии, хосты, скорость, мини-график |
-| Журнал | первая сетевая активность, смена версии, новые устройства |
-| Сканер сети | устройства локальной подсети и их производители, ручное и автоматическое сканирование |
-| Ресурсы | процессор, память, диск, видеокарта за 5 минут: весь компьютер или выбранная программа |
+| Traffic | graph, summary (apps, hosts, types, countries), map; period from 5 minutes to a month |
+| Apps | active applications, versions, hosts, speed, mini graph |
+| Log | first network activity, version changes, new devices |
+| Network scanner | devices of the local subnet and their manufacturers, manual and automatic scanning |
+| Resources | CPU, memory, disk and graphics card over 5 minutes: the whole computer or one program |
 
-Есть русский и английский язык, светлая и тёмная тема, значок в трее и всплывающие уведомления. Закрытие окна сворачивает в трей (отключается в настройках).
+The interface is available in English and Russian, with light and dark themes, a tray icon and popup notifications. Closing the window minimises it to the tray (can be turned off in the settings).
 
-Кроме новых программ и устройств, в журнал и в уведомления попадают подключения по удалённому рабочему столу, смена DNS, прокси, файла hosts и сетевых адаптеров, пропадание интернета.
+Besides new programs and devices, the log and the notifications cover Remote Desktop connections, changes of DNS servers, proxy, the hosts file and network adapters, and loss of internet access.
 
-Щелчок по графику трафика показывает программы и хосты этого момента. Строки на экране трафика работают как фильтры, «ещё N» раскрывает список, ручки на нижней шкале выбирают отрезок времени. В настройках (шестерёнка вверху справа) — язык, тема, автозапуск, уведомления, лимит трафика, срок и очистка истории. Кнопка CSV на экране трафика сохраняет показанное в файл.
+Clicking the traffic graph shows the programs and hosts of that moment. Rows on the traffic screen work as filters, "N more" expands a list, and the handles on the lower timeline select a time range. The settings (gear in the top right corner) hold the language, theme, autostart, notifications, data limit, and how long history is kept or whether to clear it. The CSV button on the traffic screen saves what is shown to a file.
 
-Чтобы подписать сборку: `scripts/Build-Installer.ps1 -CertificateThumbprint <отпечаток>` (сертификат для подписи кода в личном хранилище). Список обязательных функций и того, чего пока нет: [docs/checklist.md](docs/checklist.md).
+To sign a build: `scripts/Build-Installer.ps1 -CertificateThumbprint <thumbprint>` (a code signing certificate in the personal store). The list of essential features and of what is still missing: [docs/checklist.md](docs/checklist.md).
 
-## Устройство
+## Layout
 
-| Проект | Роль |
+| Project | Role |
 | --- | --- |
-| `src/DataGateNetLens.Core` | подсчёт трафика, история в SQLite, страны по IP, протокол, интерфейсы платформы |
-| `src/DataGateNetLens.Platform.Windows` | ETW-монитор и DNS-имена, сканер, нагрузка, доступ к pipe |
-| `src/DataGateNetLens.Platform.Linux` | заготовки |
-| `src/DataGateNetLens.Service` | фоновая служба с правами администратора, хранит историю |
-| `src/DataGateNetLens.App` | интерфейс на Avalonia, без повышенных прав |
-| `src/DataGateNetLens.Installer` | установщик и удаление |
-| `data` | карта стран, база IP по странам, флаги, производители по MAC (IEEE) |
+| `src/DataGateNetLens.Core` | traffic accounting, history in SQLite, countries by IP, protocol, platform interfaces |
+| `src/DataGateNetLens.Platform.Windows` | ETW monitor and DNS names, scanner, resource usage, pipe access |
+| `src/DataGateNetLens.Platform.Linux` | stubs |
+| `src/DataGateNetLens.Service` | background service with administrator rights, keeps the history |
+| `src/DataGateNetLens.App` | Avalonia interface, without elevated rights |
+| `src/DataGateNetLens.Installer` | installer and uninstaller |
+| `data` | world map, IP to country database, flags, manufacturers by MAC (IEEE) |
 
-История лежит в `%ProgramData%\DataGateNetLens\netlens.db` и по умолчанию хранится 1 месяц (меняется в настройках). Настройки пользователя и журнал ошибок программы (`app.log`) — в `%LocalAppData%\DataGateNetLens`.
+History is stored in `%ProgramData%\DataGateNetLens\netlens.db` and kept for 1 month by default (configurable). User settings and the application error log (`app.log`) are in `%LocalAppData%\DataGateNetLens`.
 
-## Установка
+## Installation
 
-Собрать установщик (нужен только .NET SDK, права администратора не нужны):
+Ready installers are in [Releases](https://github.com/IMKolganov/DataGateNetLens/releases). They are not signed, so Windows warns about an unknown publisher. A release is built automatically when a `v<version>` tag is pushed.
+
+To build the installer yourself (only the .NET SDK is needed, no administrator rights):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
 ```
 
-Получится `dist\DataGateNetLensSetup-<версия>.exe`. Это мастер по образцу установщика DataGate VPN: программа лежит
-внутри файла, .NET на целевом компьютере не нужен. Он ставит службу `DataGateNetLens` и интерфейс в `Program Files`,
-добавляет автозапуск в трей, ярлыки и запись в «Установленные приложения». Повторный запуск обновляет программу.
-Удалить можно оттуда же или кнопкой «Удалить» в установщике. Тихое удаление: `--uninstall --quiet`.
+The result is `dist\DataGateNetLensSetup-<version>.exe`, a wizard modelled on the DataGate VPN installer. The program is
+embedded in the file and the target computer does not need .NET. It installs the `DataGateNetLens` service and the
+interface into `Program Files`, adds autostart to the tray, shortcuts and an entry in "Installed apps". Running it again
+updates the program. Uninstall from "Installed apps" or with the "Uninstall" button of the installer. Silent removal:
+`--uninstall --quiet`.
 
-Версия задаётся в `Directory.Build.props`.
+The version is set in `Directory.Build.props`.
 
-## Запуск из исходников
+## Running from source
 
-Нужен .NET SDK 10.
+The .NET SDK 10 is required.
 
-Служба с настоящими данными (терминал **от администратора**):
+The service with real data (terminal **run as administrator**):
 
 ```powershell
 dotnet run --project src/DataGateNetLens.Service
 ```
 
-Или с выдуманными данными, без прав администратора:
+Or with made-up data, without administrator rights:
 
 ```powershell
 dotnet run --project src/DataGateNetLens.Service -- --demo
 ```
 
-Интерфейс (во втором терминале):
+The interface (in a second terminal):
 
 ```powershell
 dotnet run --project src/DataGateNetLens.App
 ```
 
-Для демо-службы интерфейс тоже запускается с `--demo`: у демо свой канал и свои настройки, поэтому оно
-работает рядом с установленной программой.
+For the demo service the interface is also started with `--demo`: the demo has its own pipe and settings, so it runs
+next to an installed copy.
 
 ```powershell
 dotnet run --project src/DataGateNetLens.App -- --demo
 ```
 
-Тесты:
+Tests:
 
 ```powershell
 dotnet test
 ```
 
-## Скачать
+## What is next
 
-Готовый установщик лежит в [релизах](https://github.com/IMKolganov/DataGateNetLens/releases). Он не подписан, поэтому Windows предупредит о неизвестном издателе. Релиз собирается сам при отправке тега `v<версия>`.
+1. Signing the installer with a certificate: without it Windows warns about an unknown publisher.
+2. The remaining notifications and features from [docs/checklist.md](docs/checklist.md).
+3. Linux: eBPF, resource usage, scanner, a systemd unit, permissions of the Unix socket.
 
-## Что дальше
+Drivers and licences: [docs/feasibility.md](docs/feasibility.md).
 
-1. Подпись установщика сертификатом: без неё Windows предупреждает о неизвестном издателе.
-2. Оставшиеся уведомления и функции из [docs/checklist.md](docs/checklist.md).
-3. Linux: eBPF, сбор нагрузки, сканер, unit для systemd, права на unix-сокет.
+## Data and its sources
 
-Драйверы и лицензии: [docs/feasibility.md](docs/feasibility.md).
-
-## Данные и их источники
-
-| Файл | Источник | Условия |
+| File | Source | Terms |
 | --- | --- | --- |
 | `data/dbip-country-lite.csv.gz` | [IP Geolocation by DB-IP](https://db-ip.com) | CC BY 4.0 |
-| `data/ne_110m_admin_0_countries.geojson` | [Natural Earth](https://www.naturalearthdata.com) | общественное достояние |
-| `data/flags` | [flagcdn.com](https://flagcdn.com) (Flagpedia) | свободны для использования по условиям сайта |
-| `data/oui.tsv.gz` | [реестр IEEE](https://standards-oui.ieee.org/oui/oui.csv), упакован `scripts/pack-oui.py` | открытый реестр; отдельной лицензии на распространение не найдено |
+| `data/ne_110m_admin_0_countries.geojson` | [Natural Earth](https://www.naturalearthdata.com) | public domain |
+| `data/flags` | [flagcdn.com](https://flagcdn.com) (Flagpedia) | free to use under the site's terms |
+| `data/oui.tsv.gz` | [IEEE registry](https://standards-oui.ieee.org/oui/oui.csv), packed by `scripts/pack-oui.py` | public registry; no separate redistribution licence was found |
 
-## Лицензия
+## Licence
 
-Код — [MIT](LICENSE). Файлы в `data` принадлежат своим источникам, для них действуют условия из таблицы выше.
+The code is under the [MIT licence](LICENSE). The files in `data` belong to their sources and follow the terms in the table above.
 
-## Тексты
+## Texts
 
-Все надписи программы лежат в `src/DataGateNetLens.App/Localization/Strings.cs`, установщика в
-`src/DataGateNetLens.Installer/InstallerText.cs`. Служба передаёт нейтральные значения, перевод делает интерфейс.
-Язык берётся из выбора пользователя, затем из выбора в установщике, затем из языка Windows.
+All strings of the program are in `src/DataGateNetLens.App/Localization/Strings.cs`, those of the installer in
+`src/DataGateNetLens.Installer/InstallerText.cs`. The service sends language-neutral values and the interface translates
+them. The language is taken from the user's choice, then from the choice made in the installer, then from Windows.

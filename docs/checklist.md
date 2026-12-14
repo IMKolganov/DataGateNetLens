@@ -1,73 +1,73 @@
-# Обязательные функции: что есть, чего не хватало
+# Essential features: what exists and what was missing
 
-Список для настольного монитора сети с фоновой службой (GlassWire-подобного, без блокировки).
-«Добавлено» — сделано в проходе от 11.12.2026.
+The list is for a desktop network monitor with a background service (GlassWire-like, without blocking).
+"Added" means done in the pass of 11.12.2026 or later.
 
-## Установщик
+## Installer
 
-| Функция | Состояние |
+| Feature | State |
 |---|---|
-| Ярлык в меню «Пуск» и на рабочем столе | было (галочки включены по умолчанию); проверено создание ярлыка, установка целиком не проверена |
-| Автозапуск, служба с перезапуском после сбоя | было |
-| Запись в «Приложения и возможности», удаление | было |
-| Обновление поверх, закрытие запущенной копии, откат при сбое | было |
-| Запуск программы после установки | было |
-| Название, издатель и версия в свойствах exe | добавлено |
-| Предупреждение при установке более старой версии | добавлено |
-| Защита от двух установщиков одновременно | добавлено |
-| Удаление личных настроек вместе с историей | добавлено |
-| Цифровая подпись | сборка умеет подписывать, но нужен платный сертификат; без него Windows SmartScreen предупредит |
+| Shortcuts in the Start menu and on the desktop | existed (checkboxes on by default) |
+| Autostart, service restarted after a failure | existed; autostart checked after a reboot |
+| Entry in "Installed apps", uninstall | existed |
+| Update in place, closing a running copy, rollback on failure | existed |
+| Starting the program after installation | existed |
+| Name, publisher and version in the exe properties | added |
+| Warning when installing an older version | added |
+| Protection against two installers at once | added |
+| Removing personal settings together with the history | added |
+| Digital signature | the build can sign, but needs a paid certificate; without it Windows SmartScreen warns |
 
-## Программа
+## Program
 
-| Функция | Состояние |
+| Feature | State |
 |---|---|
-| Значок в трее, закрытие в трей, одна копия | было |
-| Уведомления о новых приложениях, обновлениях, устройствах | было |
-| Тёмная и светлая темы, русский и английский | было |
-| Экран настроек | добавлено |
-| Отключение уведомлений (все, по видам, пауза из трея) | добавлено |
-| Автозапуск вкл/выкл из программы | добавлено |
-| Что делает крестик: свернуть в трей или выйти; подсказка при первом сворачивании | добавлено |
-| Сколько хранить историю, очистка истории | добавлено |
-| Запоминание размера и положения окна | добавлено |
-| Скорость в подсказке значка трея | добавлено |
-| Сортировка списка приложений | добавлено |
-| Меню приложения: открыть расположение файла, скопировать путь и хосты | добавлено |
-| Понятное сообщение, если служба не работает, и кнопка запуска | добавлено |
-| Журнал ошибок программы | добавлено |
-| «О программе»: версия, источники данных и лицензии | добавлено |
+| Tray icon, closing to the tray, single instance | existed |
+| Notifications about new applications, updates, devices | existed |
+| Dark and light themes, English and Russian | existed |
+| Settings screen | added |
+| Turning notifications off (all, by kind, pause from the tray) | added |
+| Autostart on/off from the program | added |
+| What the close button does: tray or exit; a hint on the first minimise | added |
+| How long history is kept, clearing it | added |
+| Remembering window size and position | added |
+| Speed in the tray icon tooltip | added |
+| Sorting the list of applications | added |
+| Application menu: open file location, copy path and hosts | added |
+| A clear message when the service is not running, and a button to start it | added |
+| Application error log | added |
+| "About": version, data sources and licences | added |
 
-## Добавлено вторым проходом
+## Added in the second pass
 
-| Функция | Состояние |
+| Feature | State |
 |---|---|
-| Лимит трафика (сутки или месяц), предупреждения на 80% и 100% | добавлено; сами предупреждения проверены тестами, не на экране |
-| Экспорт показанного отрезка в CSV | добавлено |
-| Значки событий на временной шкале | добавлено; подсказка при наведении не проверена |
-| Подпись в сборке установщика (`-CertificateThumbprint`) | добавлено, без сертификата не проверено |
+| Data limit (day or month), warnings at 80% and 100% | added; the warnings are covered by tests, not seen on screen |
+| Export of the shown range to CSV | added |
+| Event marks on the timeline | added; the tooltip on hover is not checked |
+| Signing step in the installer build (`-CertificateThumbprint`) | added, not checked without a certificate |
 
-## Сверка с сайтом GlassWire
+## Comparison with the GlassWire website
 
-По страницам glasswire.com/features и /userguide, без файрвола.
+Based on the pages glasswire.com/features and /userguide, without the firewall.
 
-| Функция | Состояние |
+| Feature | State |
 |---|---|
-| Ресурсы по каждой программе: процессор, память, чтение и запись, видеокарта | добавлено |
-| Щелчок по графику: кто шумел в этот момент (с точностью до минуты) | добавлено |
-| Загрузка по ядрам, очередь диска, отдельные блоки видеокарты | нет |
-| Уведомления: удалённый рабочий стол, смена DNS и прокси, пропадание интернета, файл hosts, сетевые адаптеры, уход и возврат устройства | добавлено; на настоящих изменениях системы не проверено |
-| Уведомления: подмена ARP, поддельная точка Wi‑Fi, подозрительные адреса, сводка «пока вас не было», изменение настроек программы | нет |
-| Изменение программы (сейчас только смена версии) | частично |
-| Разбивка графика по программам и типам, вид по издателям | нет |
-| Пауза и снимок графика, отметка простоя, выбор даты | нет |
-| Линии соединений на карте, поиск сведений о хосте | нет |
-| Сканер: производитель устройства по реестру IEEE | добавлено |
-| Сканер: имя сети Wi‑Fi | нет |
-| Мини-окно, удалённые компьютеры, VirusTotal, инкогнито, биты или байты, цвета графика, журнал Windows, пароль на настройки, перенос и копия базы | нет |
+| Resources per program: CPU, memory, read and write, graphics card | added |
+| Click on the graph: who was busy at that moment (to the minute) | added |
+| Load per core, disk queue, separate graphics card engines | no |
+| Notifications: Remote Desktop, DNS and proxy changes, internet loss, hosts file, network adapters, device leaving and returning | added; not checked against real system changes |
+| Notifications: ARP spoofing, evil twin Wi-Fi, suspicious hosts, "while you were away" summary, changes of program settings | no |
+| Program changes (only version changes for now) | partly |
+| Graph breakdown by program and type, view by publisher | no |
+| Pause and snapshot of the graph, idle marks, choosing a date | no |
+| Connection lines on the map, host information lookup | no |
+| Scanner: device manufacturer from the IEEE registry | added |
+| Scanner: Wi-Fi network name | no |
+| Mini window, remote computers, VirusTotal, incognito, bits or bytes, graph colours, Windows event log, password on settings, moving and copying the database | no |
 
-## Пока нет
+## Not there yet
 
-- Проверка обновлений: нужен адрес, где будут лежать новые версии
-- Цифровая подпись самих файлов: нужен платный сертификат
-- Блокировка (файрвол) — не нужна по вашему решению
+- Update check: needs an agreed place where new versions are published
+- Digital signature of the files: needs a paid certificate
+- Blocking (firewall): not planned

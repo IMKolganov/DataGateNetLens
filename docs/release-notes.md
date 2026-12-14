@@ -1,13 +1,9 @@
-Первый выпуск монитора сети для Windows.
+First release of a network monitor for Windows.
 
-- Трафик по программам, хостам, типам и странам, с графиком и картой.
-- Уведомления: новая программа или устройство в сети, удалённый рабочий стол, смена DNS, прокси, `hosts` и адаптеров, пропадание интернета, лимит трафика.
-- Сканер локальной сети с производителем устройства.
-- Нагрузка на процессор, память, диск и видеокарту по программам.
-- Русский и английский язык, светлая и тёмная тема. Блокировки соединений нет.
+- Traffic by program, host, type and country, with a graph and a map.
+- Notifications: a new program or a new device on the network, Remote Desktop, changes of DNS, proxy, `hosts` and adapters, loss of internet access, data limit.
+- Local network scanner with device manufacturers.
+- CPU, memory, disk and graphics card usage per program.
+- English and Russian interface, light and dark themes. No connection blocking.
 
-**Установка:** скачайте `DataGateNetLensSetup-*.exe` и запустите. Установщик не подписан, поэтому Windows SmartScreen покажет предупреждение о неизвестном издателе. Контрольная сумма — в `SHA256SUMS.txt`.
-
----
-
-First release of a network monitor for Windows: traffic by program, host and country, alerts, a local network scanner and per-program resource usage. English and Russian. The installer is not signed.
+**Installation:** download `DataGateNetLensSetup-*.exe` and run it. The installer is not signed, so Windows SmartScreen warns about an unknown publisher. The checksum is in `SHA256SUMS.txt`.
