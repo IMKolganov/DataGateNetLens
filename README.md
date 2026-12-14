@@ -84,6 +84,10 @@ dotnet run --project src/DataGateNetLens.App -- --demo
 dotnet test
 ```
 
+## Скачать
+
+Готовый установщик лежит в [релизах](https://github.com/IMKolganov/DataGateNetLens/releases). Он не подписан, поэтому Windows предупредит о неизвестном издателе. Релиз собирается сам при отправке тега `v<версия>`.
+
 ## Что дальше
 
 1. Подпись установщика сертификатом: без неё Windows предупреждает о неизвестном издателе.
@@ -100,6 +104,10 @@ dotnet test
 | `data/ne_110m_admin_0_countries.geojson` | [Natural Earth](https://www.naturalearthdata.com) | общественное достояние |
 | `data/flags` | [flagcdn.com](https://flagcdn.com) (Flagpedia) | свободны для использования по условиям сайта |
 | `data/oui.tsv.gz` | [реестр IEEE](https://standards-oui.ieee.org/oui/oui.csv), упакован `scripts/pack-oui.py` | открытый реестр; отдельной лицензии на распространение не найдено |
+
+## Лицензия
+
+Код — [MIT](LICENSE). Файлы в `data` принадлежат своим источникам, для них действуют условия из таблицы выше.
 
 ## Тексты
 
