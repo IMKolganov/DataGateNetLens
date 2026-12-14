@@ -1,0 +1,188 @@
+<Window x:Class="DataGateNetLens.Installer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource WindowTitle}" Height="600" Width="860"
+        Icon="app.ico"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanMinimize"
+        Background="{DynamicResource WindowBackgroundBrush}">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" CornerRadius="10" GlassFrameThickness="0"
+                      ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F5F6F8" />
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#111827" />
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6B7280" />
+        <SolidColorBrush x:Key="BorderBrushStrong" Color="#D1D5DB" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+        <SolidColorBrush x:Key="AccentBrushHover" Color="#1D4ED8" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Background" Value="#E5E7EB" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="120" />
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        </Style>
+        <Style x:Key="TitleButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinWidth" Value="36" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1" CornerRadius="10">
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton x:Name="EnglishRadioButton" Content="English" GroupName="Language"
+                                 VerticalAlignment="Center" Margin="0,0,10,0" Checked="Language_Checked" />
+                    <RadioButton x:Name="RussianRadioButton" Content="Русский" GroupName="Language"
+                                 VerticalAlignment="Center" Margin="0,0,24,0" Checked="Language_Checked" />
+                    <RadioButton x:Name="LightThemeRadioButton" Content="{DynamicResource ThemeLight}" GroupName="Theme"
+                                 VerticalAlignment="Center" Margin="0,0,10,0" Checked="Theme_Checked" />
+                    <RadioButton x:Name="DarkThemeRadioButton" Content="{DynamicResource ThemeDark}" GroupName="Theme"
+                                 VerticalAlignment="Center" Margin="0,0,12,0" Checked="Theme_Checked" />
+                    <Button Content="—" Style="{StaticResource TitleButton}" Click="Minimize_Click" />
+                    <Button x:Name="CloseButton" Content="×" Style="{StaticResource TitleButton}" Click="Cancel_Click" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="DataGate NetLens" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock x:Name="StepTextBlock" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1" CornerRadius="10" Padding="20">
+                <Grid>
+                    <StackPanel x:Name="WelcomePanel">
+                        <TextBlock Text="{DynamicResource WelcomeTitle}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                        <TextBlock TextWrapping="Wrap" FontSize="14"
+                                   Text="{DynamicResource WelcomeBody}" />
+                        <TextBlock x:Name="InstalledTextBlock" TextWrapping="Wrap" Margin="0,16,0,0" Visibility="Collapsed"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <TextBlock TextWrapping="Wrap" Margin="0,16,0,0" Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Text="{DynamicResource WelcomeNext}" />
+                    </StackPanel>
+
+                    <DockPanel x:Name="PolicyPanel">
+                        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource PolicyTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <CheckBox x:Name="PolicyCheckBox" DockPanel.Dock="Bottom" Margin="0,12,0,0"
+                                  Content="{DynamicResource PolicyAccept}"
+                                  Checked="Input_Changed" Unchecked="Input_Changed" />
+                        <Border BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1" CornerRadius="6" Padding="12"
+                                Background="{DynamicResource WindowBackgroundBrush}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <TextBlock TextWrapping="Wrap" Text="{DynamicResource PolicyBody}" />
+                            </ScrollViewer>
+                        </Border>
+                    </DockPanel>
+
+                    <StackPanel x:Name="PathPanel">
+                        <TextBlock Text="{DynamicResource PathTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <DockPanel Margin="0,0,0,6">
+                            <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="{DynamicResource Browse}" Click="Browse_Click"
+                                    Style="{StaticResource SecondaryButton}" />
+                            <TextBox x:Name="PathTextBox" Height="32" TextChanged="Input_Changed" />
+                        </DockPanel>
+                        <TextBlock x:Name="PathHintTextBlock" TextWrapping="Wrap" Margin="0,0,0,18"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <CheckBox x:Name="AutostartCheckBox" IsChecked="True" Content="{DynamicResource Autostart}" />
+                        <CheckBox x:Name="StartMenuCheckBox" IsChecked="True" Content="{DynamicResource StartMenu}" />
+                        <CheckBox x:Name="DesktopCheckBox" IsChecked="True" Content="{DynamicResource Desktop}" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="UninstallPanel">
+                        <TextBlock Text="{DynamicResource UninstallTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,16"
+                                   Text="{DynamicResource UninstallBody}" />
+                        <CheckBox x:Name="RemoveDataCheckBox" Content="{DynamicResource RemoveData}" />
+                    </StackPanel>
+
+                    <DockPanel x:Name="ProgressPanel">
+                        <TextBlock x:Name="ProgressTitleTextBlock" DockPanel.Dock="Top" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <ProgressBar x:Name="ProgressBar" DockPanel.Dock="Top" Height="18" Margin="0,0,0,12" />
+                        <TextBox x:Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" FontFamily="Consolas" FontSize="12" />
+                    </DockPanel>
+
+                    <StackPanel x:Name="FinishPanel">
+                        <TextBlock x:Name="FinishTitleTextBlock" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <TextBlock x:Name="FinishTextBlock" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <CheckBox x:Name="LaunchCheckBox" IsChecked="True" Content="{DynamicResource Launch}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <DockPanel Grid.Row="2" Margin="0,16,0,0" LastChildFill="False">
+                <TextBlock x:Name="VersionTextBlock" DockPanel.Dock="Left" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                <Button x:Name="NextButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="Next_Click" IsDefault="True" />
+                <Button x:Name="BackButton" DockPanel.Dock="Right" Content="{DynamicResource Back}" Style="{StaticResource SecondaryButton}" Click="Back_Click" />
+                <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="{DynamicResource Cancel}" Style="{StaticResource SecondaryButton}" Click="Cancel_Click" />
+                <Button x:Name="UninstallButton" DockPanel.Dock="Right" Content="{DynamicResource Uninstall}" Style="{StaticResource SecondaryButton}" Click="Uninstall_Click" />
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>

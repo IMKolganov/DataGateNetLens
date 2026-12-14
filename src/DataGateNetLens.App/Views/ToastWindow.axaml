@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:DataGateNetLens.App.Localization"
+        xmlns:c="using:DataGateNetLens.App.Controls"
+        xmlns:s="using:DataGateNetLens.App.Services"
+        x:Class="DataGateNetLens.App.Views.ToastWindow"
+        x:DataType="s:Toast"
+        Title="DataGate NetLens" Width="392" SizeToContent="Height" CanResize="False"
+        Topmost="True" ShowActivated="False" ShowInTaskbar="False" WindowDecorations="None"
+        Background="Transparent" TransparencyLevelHint="Transparent">
+  <!-- the margin leaves room for the shadow -->
+  <Border Margin="8" CornerRadius="10" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+          BorderThickness="1" BoxShadow="0 3 10 0 #40000000" Cursor="Hand">
+    <StackPanel Margin="14,8,8,14" Spacing="8">
+      <DockPanel LastChildFill="False">
+        <Border Width="16" Height="16" CornerRadius="4" Background="#2F6FE4" VerticalAlignment="Center">
+          <c:Glyph Data="{x:Static c:Icons.Traffic}" Foreground="White" Width="11" Height="11" />
+        </Border>
+        <TextBlock Classes="dim" Text="DataGate NetLens" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center" />
+        <Button DockPanel.Dock="Right" Classes="sort" Content="✕" Padding="8,2" Margin="8,0,0,0" Click="Close_Click"
+                Cursor="Arrow" AutomationProperties.Name="{l:T Close}" />
+        <TextBlock DockPanel.Dock="Right" Classes="dim" Text="{Binding Time}" FontSize="11" VerticalAlignment="Center" />
+      </DockPanel>
+
+      <Grid ColumnDefinitions="Auto,*" Margin="0,0,6,0">
+        <!-- the program's own icon with the kind of the event in its corner, or the kind alone -->
+        <Panel Width="44" Height="44" VerticalAlignment="Top">
+          <Border Width="40" Height="40" CornerRadius="20" Background="{Binding Color}" IsVisible="{Binding !HasIcon}">
+            <c:Glyph Data="{Binding Badge}" Foreground="White" Width="22" Height="22" />
+          </Border>
+          <Image Source="{Binding Icon}" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Top"
+                 Margin="2" IsVisible="{Binding HasIcon}" />
+          <Border Width="22" Height="22" CornerRadius="11" Background="{Binding Color}" IsVisible="{Binding HasIcon}"
+                  BorderBrush="{DynamicResource Surface}" BorderThickness="2"
+                  HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <c:Glyph Data="{Binding Badge}" Foreground="White" Width="12" Height="12" />
+          </Border>
+        </Panel>
+
+        <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="3">
+          <TextBlock Text="{Binding Kind}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Subject}" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasSubject}" />
+          <TextBlock Classes="dim" Text="{Binding Message}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" IsVisible="{Binding HasMessage}" />
+
+          <!-- several events at once -->
+          <ItemsControl ItemsSource="{Binding Lines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="s:ToastLine">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                  <Border Width="18" Height="18" CornerRadius="9" Background="{Binding Color}">
+                    <c:Glyph Data="{Binding Badge}" Foreground="White" Width="11" Height="11" />
+                  </Border>
+                  <TextBlock Text="{Binding Text}" MaxWidth="240" TextTrimming="CharacterEllipsis"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>

@@ -1,0 +1,151 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DataGateNetLens.App.App"
+             xmlns:c="using:DataGateNetLens.App.Controls">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppBg" Color="#F8FAFA" />
+          <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Line" Color="#DDE3E6" />
+          <SolidColorBrush x:Key="RowLine" Color="#ECF0F1" />
+          <SolidColorBrush x:Key="Text" Color="#35434D" />
+          <SolidColorBrush x:Key="Title" Color="#6B7880" />
+          <SolidColorBrush x:Key="Dim" Color="#8A979F" />
+          <SolidColorBrush x:Key="Accent" Color="#2F6FE4" />
+          <SolidColorBrush x:Key="NavActive" Color="#E6F0FD" />
+          <SolidColorBrush x:Key="Badge" Color="#E4E9EC" />
+          <SolidColorBrush x:Key="Unread" Color="#FEFBEA" />
+          <SolidColorBrush x:Key="ChartBg" Color="#E8F6F6" />
+          <SolidColorBrush x:Key="ChartText" Color="#7C8A90" />
+          <SolidColorBrush x:Key="ChartGrid" Color="#C9DADD" />
+          <SolidColorBrush x:Key="MapSea" Color="#E9EDF7" />
+          <SolidColorBrush x:Key="MapLand" Color="#D6DCEA" />
+          <SolidColorBrush x:Key="MapBorder" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Shade" Color="#B0F7F9FA" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppBg" Color="#161B1F" />
+          <SolidColorBrush x:Key="Surface" Color="#1D2429" />
+          <SolidColorBrush x:Key="Line" Color="#2E383F" />
+          <SolidColorBrush x:Key="RowLine" Color="#262F35" />
+          <SolidColorBrush x:Key="Text" Color="#D5DEE3" />
+          <SolidColorBrush x:Key="Title" Color="#9FADB5" />
+          <SolidColorBrush x:Key="Dim" Color="#77868F" />
+          <SolidColorBrush x:Key="Accent" Color="#7FAAF5" />
+          <SolidColorBrush x:Key="NavActive" Color="#223450" />
+          <SolidColorBrush x:Key="Badge" Color="#333E46" />
+          <SolidColorBrush x:Key="Unread" Color="#2C2A1C" />
+          <SolidColorBrush x:Key="ChartBg" Color="#19292E" />
+          <SolidColorBrush x:Key="ChartText" Color="#7F9299" />
+          <SolidColorBrush x:Key="ChartGrid" Color="#2F4349" />
+          <SolidColorBrush x:Key="MapSea" Color="#161C26" />
+          <SolidColorBrush x:Key="MapLand" Color="#2B3444" />
+          <SolidColorBrush x:Key="MapBorder" Color="#161C26" />
+          <SolidColorBrush x:Key="Shade" Color="#B0161C20" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{DynamicResource Text}" />
+      <Setter Property="Background" Value="{DynamicResource AppBg}" />
+    </Style>
+    <Style Selector="TextBlock.dim">
+      <Setter Property="Foreground" Value="{DynamicResource Dim}" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Foreground" Value="{DynamicResource Title}" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="Button.nav, Button.seg">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Title}" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+    <Style Selector="Button.seg">
+      <Setter Property="Padding" Value="14,5" />
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="{DynamicResource NavActive}" />
+      <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="Button.seg.active">
+      <Setter Property="Background" Value="#6A9DF5" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.sort">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Dim}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="Border.banner">
+      <Setter Property="Background" Value="{DynamicResource Unread}" />
+      <Setter Property="Padding" Value="12,5" />
+    </Style>
+    <Style Selector="Button.usage">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Text}" />
+      <Setter Property="Padding" Value="4,1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.usage.selected">
+      <Setter Property="Background" Value="{DynamicResource NavActive}" />
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="Background" Value="{DynamicResource NavActive}" />
+      <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="12,3" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+    </Style>
+    <Style Selector="c|RangeSelector">
+      <Setter Property="Shade" Value="{DynamicResource Shade}" />
+      <Setter Property="Accent" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="Background" Value="{DynamicResource Badge}" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="Width" Value="22" />
+      <Setter Property="Height" Value="16" />
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+      <Setter Property="FontSize" Value="9" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.row">
+      <Setter Property="BorderBrush" Value="{DynamicResource RowLine}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource Surface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    </Style>
+    <Style Selector="Border.card.unread">
+      <Setter Property="Background" Value="{DynamicResource Unread}" />
+    </Style>
+    <Style Selector="c|AreaChart">
+      <Setter Property="Fill" Value="{DynamicResource ChartBg}" />
+      <Setter Property="LabelBrush" Value="{DynamicResource ChartText}" />
+      <Setter Property="GridBrush" Value="{DynamicResource ChartGrid}" />
+    </Style>
+    <Style Selector="c|WorldMap">
+      <Setter Property="Sea" Value="{DynamicResource MapSea}" />
+      <Setter Property="Land" Value="{DynamicResource MapLand}" />
+      <Setter Property="Border" Value="{DynamicResource MapBorder}" />
+    </Style>
+  </Application.Styles>
+</Application>

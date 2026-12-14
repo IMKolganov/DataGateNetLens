@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DataGateNetLens</AssemblyName>
+    <!-- The name under which the program shows itself in lists of programs, our own included. -->
+    <AssemblyTitle>DataGate NetLens</AssemblyTitle>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataGateNetLens.Core\DataGateNetLens.Core.csproj" />
+    <ProjectReference Include="..\DataGateNetLens.Platform.Windows\DataGateNetLens.Platform.Windows.csproj" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\data\ne_110m_admin_0_countries.geojson" Link="data\countries.geojson" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\flags\*.png" Link="data\flags\%(Filename).png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

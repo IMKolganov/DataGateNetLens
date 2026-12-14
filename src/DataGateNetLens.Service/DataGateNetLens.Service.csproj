@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>DataGate NetLens Service</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataGateNetLens.Core\DataGateNetLens.Core.csproj" />
+    <ProjectReference Include="..\DataGateNetLens.Platform.Windows\DataGateNetLens.Platform.Windows.csproj" />
+    <ProjectReference Include="..\DataGateNetLens.Platform.Linux\DataGateNetLens.Platform.Linux.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="11.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\data\dbip-country-lite.csv.gz" Link="data\dbip-country-lite.csv.gz" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\oui.tsv.gz" Link="data\oui.tsv.gz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

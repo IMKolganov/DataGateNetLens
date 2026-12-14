@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:DataGateNetLens.App.Localization"
+        xmlns:vm="using:DataGateNetLens.App.ViewModels"
+        xmlns:v="using:DataGateNetLens.App.Views"
+        xmlns:c="using:DataGateNetLens.App.Controls"
+        x:Class="DataGateNetLens.App.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="DataGate NetLens" Width="1200" Height="820" MinWidth="940" MinHeight="560">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="8">
+      <!-- Equal side columns keep the menu in the middle of the window. -->
+      <Grid ColumnDefinitions="*,Auto,*">
+      <Button Grid.Column="2" Classes="nav" Classes.active="{Binding IsSettings}" Command="{Binding ShowCommand}"
+              CommandParameter="settings" HorizontalAlignment="Right" ToolTip.Tip="{l:T NavSettings}"
+              AutomationProperties.Name="{l:T NavSettings}">
+        <c:Glyph Data="{x:Static c:Icons.Gear}" Width="22" Height="22" />
+      </Button>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+        <Button Classes="nav" Classes.active="{Binding IsTraffic}" Command="{Binding ShowCommand}" CommandParameter="traffic"
+                AutomationProperties.Name="{l:T NavTraffic}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Glyph Data="{x:Static c:Icons.Traffic}" Width="22" Height="22" />
+            <TextBlock Text="{l:T NavTraffic}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsApps}" Command="{Binding ShowCommand}" CommandParameter="apps"
+                AutomationProperties.Name="{l:T NavApps}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Glyph Data="{x:Static c:Icons.Apps}" Width="22" Height="22" />
+            <TextBlock Text="{l:T NavApps}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsLog}" AutomationProperties.Name="{l:T NavLog}" Command="{Binding ShowCommand}" CommandParameter="log">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Glyph Data="{x:Static c:Icons.Bell}" Width="22" Height="22" />
+            <TextBlock Text="{l:T NavLog}" VerticalAlignment="Center" />
+            <Border IsVisible="{Binding HasUnread}" Background="#E5484D" CornerRadius="8" Padding="5,0" VerticalAlignment="Center">
+              <TextBlock Text="{Binding UnreadText}" Foreground="White" FontSize="10" />
+            </Border>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsScanner}" Command="{Binding ShowCommand}" CommandParameter="scanner"
+                AutomationProperties.Name="{l:T NavScanner}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Glyph Data="{x:Static c:Icons.Network}" Width="22" Height="22" />
+            <TextBlock Text="{l:T NavScanner}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsHardware}" Command="{Binding ShowCommand}" CommandParameter="hardware"
+                AutomationProperties.Name="{l:T NavHardware}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:Glyph Data="{x:Static c:Icons.Chip}" Width="22" Height="22" />
+            <TextBlock Text="{l:T NavHardware}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Top" Classes="banner" IsVisible="{Binding HasBanner}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{l:T StartService}" Command="{Binding StartServiceCommand}"
+                IsVisible="{Binding CanStartService}" />
+        <TextBlock Text="{Binding Banner}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="12,3">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Classes="dim" FontSize="11"
+                   Text="{Binding Credits}" />
+        <TextBlock Text="{Binding Status}" Classes="dim" FontSize="11" />
+      </DockPanel>
+    </Border>
+
+    <Panel>
+      <v:TrafficView DataContext="{Binding Traffic}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsTraffic}" />
+      <v:AppsView DataContext="{Binding Apps}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsApps}" />
+      <v:LogView DataContext="{Binding Log}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsLog}" />
+      <v:ScannerView DataContext="{Binding Scanner}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsScanner}" />
+      <v:HardwareView DataContext="{Binding Hardware}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsHardware}" />
+      <v:SettingsView DataContext="{Binding Settings}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsSettings}" />
+    </Panel>
+  </DockPanel>
+</Window>

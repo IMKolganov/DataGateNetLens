@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DataGateNetLens.App/DataGateNetLens.App.csproj" />
+    <Project Path="src/DataGateNetLens.Core/DataGateNetLens.Core.csproj" />
+    <Project Path="src/DataGateNetLens.Installer/DataGateNetLens.Installer.csproj" />
+    <Project Path="src/DataGateNetLens.Platform.Linux/DataGateNetLens.Platform.Linux.csproj" />
+    <Project Path="src/DataGateNetLens.Platform.Windows/DataGateNetLens.Platform.Windows.csproj" />
+    <Project Path="src/DataGateNetLens.Service/DataGateNetLens.Service.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DataGateNetLens.Tests/DataGateNetLens.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -86,13 +86,20 @@ dotnet test
 
 ## Что дальше
 
-1. Проверить мониторинг под администратором и сверить цифры с GlassWire.
-2. Подпись установщика сертификатом: без неё Windows предупреждает о неизвестном издателе.
-3. Производитель устройства в сканере по базе OUI.
-4. Выбор отрезка времени мышью на графике, лимит трафика с предупреждением.
-5. Linux: eBPF, сбор нагрузки, сканер, unit для systemd, права на unix-сокет.
+1. Подпись установщика сертификатом: без неё Windows предупреждает о неизвестном издателе.
+2. Оставшиеся уведомления и функции из [docs/checklist.md](docs/checklist.md).
+3. Linux: eBPF, сбор нагрузки, сканер, unit для systemd, права на unix-сокет.
 
 Драйверы и лицензии: [docs/feasibility.md](docs/feasibility.md).
+
+## Данные и их источники
+
+| Файл | Источник | Условия |
+| --- | --- | --- |
+| `data/dbip-country-lite.csv.gz` | [IP Geolocation by DB-IP](https://db-ip.com) | CC BY 4.0 |
+| `data/ne_110m_admin_0_countries.geojson` | [Natural Earth](https://www.naturalearthdata.com) | общественное достояние |
+| `data/flags` | [flagcdn.com](https://flagcdn.com) (Flagpedia) | свободны для использования по условиям сайта |
+| `data/oui.tsv.gz` | [реестр IEEE](https://standards-oui.ieee.org/oui/oui.csv), упакован `scripts/pack-oui.py` | открытый реестр; отдельной лицензии на распространение не найдено |
 
 ## Тексты
 

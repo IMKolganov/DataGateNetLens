@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DataGateNetLens.Core\DataGateNetLens.Core.csproj" />
+    <ProjectReference Include="..\..\src\DataGateNetLens.Platform.Windows\DataGateNetLens.Platform.Windows.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\DataGateNetLens.Installer\Deployment.cs" Link="Installer\Deployment.cs" />
+    <Compile Include="..\..\src\DataGateNetLens.Installer\InstallerText.cs" Link="Installer\InstallerText.cs" />
+    <Compile Include="..\..\src\DataGateNetLens.App\Localization\Strings.cs" Link="App\Strings.cs" />
+    <Compile Include="..\..\src\DataGateNetLens.App\Services\UserSettings.cs" Link="App\UserSettings.cs" />
+    <Compile Include="..\..\src\DataGateNetLens.App\Services\UserData.cs" Link="App\UserData.cs" />
+  </ItemGroup>
+</Project>
