@@ -221,6 +221,14 @@ public static class Strings
     public static string F(string key, params object[] args) => string.Format(Culture, T(key), args);
 
     /// <summary>Translates a value sent by the service, an unknown one is shown as it came.</summary>
-    public static string Value(string group, string value) =>
-        All.ContainsKey($"{group}.{value}") ? T($"{group}.{value}") : value;
+    public static string Value(string group, string value)
+    {
+        if (All.ContainsKey($"{group}.{value}"))
+            return T($"{group}.{value}");
+
+        // "Other:7680" is the unknown traffic of a port.
+        return group == "Type" && value.StartsWith("Other:", StringComparison.Ordinal)
+            ? $"{T("Type.Other")} {value["Other:".Length..]}"
+            : value;
+    }
 }

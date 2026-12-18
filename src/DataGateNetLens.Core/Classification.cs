@@ -17,8 +17,25 @@ public static class TrafficTypes
         [6379] = "Redis", [8080] = "HTTP", [8443] = "HTTPS", [27017] = "MongoDB", [51820] = "WireGuard",
     };
 
-    public static string Describe(int remotePort, int localPort) =>
-        Names.TryGetValue(remotePort, out var name) || Names.TryGetValue(localPort, out name) ? name : "Other";
+    /// <summary>Ports from here on are picked by the system for the client side of a connection.</summary>
+    private const int FirstDynamicPort = 49152;
+
+    public const string Other = "Other";
+
+    /// <summary>
+    /// A known protocol, or "Other:port" for the service port of anything else, so that the unknown
+    /// traffic can be told apart. Without a service port (two dynamic ports) it is just "Other".
+    /// </summary>
+    public static string Describe(int remotePort, int localPort)
+    {
+        if (Names.TryGetValue(remotePort, out var name) || Names.TryGetValue(localPort, out name))
+            return name;
+
+        var port = remotePort is > 0 and < FirstDynamicPort ? remotePort
+            : localPort is > 0 and < FirstDynamicPort ? localPort
+            : 0;
+        return port == 0 ? Other : $"{Other}:{port}";
+    }
 }
 
 public static class Addresses

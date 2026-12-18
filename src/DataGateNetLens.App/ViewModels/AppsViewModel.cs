@@ -99,7 +99,7 @@ public sealed partial class AppsViewModel : ObservableObject
         var added = false;
         foreach (var app in live.Apps)
         {
-            var key = app.Path ?? app.Name;
+            var key = app.Service is null ? app.Path ?? app.Name : $"{app.Path ?? app.Name}#{app.Service}";
             if (!_all.TryGetValue(key, out var row))
             {
                 _all[key] = row = new AppRowViewModel(key, app);

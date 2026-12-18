@@ -28,7 +28,7 @@ public sealed class TrafficCollector(
     public void Add(in TrafficEvent e)
     {
         var identity = processes.Resolve(e.ProcessId);
-        var key = identity.Path ?? identity.Name;
+        var key = identity.Key;
         var type = TrafficTypes.Describe(e.RemotePort, e.LocalPort);
         var (down, up) = e.Direction == TrafficDirection.Download ? (e.Bytes, 0) : (0, e.Bytes);
 
@@ -79,7 +79,7 @@ public sealed class TrafficCollector(
                 apps.Add(new LiveApp(app.Identity.Name, app.Identity.Path, app.Identity.Version,
                     app.Down, app.Up, app.TotalDown, app.TotalUp,
                     app.Addresses.Select(a => new HostRef(hosts.Resolve(a), geoIp.Lookup(a))).ToList(),
-                    [.. app.Spark]));
+                    [.. app.Spark], app.Identity.Service));
                 app.Down = app.Up = 0;
             }
 

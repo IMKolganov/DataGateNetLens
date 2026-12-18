@@ -11,7 +11,15 @@ public readonly record struct TrafficEvent(
     int RemotePort,
     int LocalPort);
 
-public sealed record AppIdentity(string Name, string? Path, string? Version = null);
+/// <param name="Service">
+/// Set for a host process that runs Windows services (svchost). Each set of services is its own
+/// application, otherwise everything they do is shown as one program.
+/// </param>
+public sealed record AppIdentity(string Name, string? Path, string? Version = null, string? Service = null)
+{
+    /// <summary>What tells applications apart: the program, and the services it hosts.</summary>
+    public string Key => Service is null ? Path ?? Name : $"{Path ?? Name}#{Service}";
+}
 
 // ---------- live data, pushed every second ----------
 
@@ -24,7 +32,8 @@ public sealed record LiveApp(
     long TotalDown,
     long TotalUp,
     IReadOnlyList<HostRef> Hosts,
-    IReadOnlyList<long> Spark);
+    IReadOnlyList<long> Spark,
+    string? Service = null);
 
 public sealed record HostRef(string Name, string Country);
 
